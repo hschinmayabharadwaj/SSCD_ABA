@@ -1,0 +1,5 @@
+{ Simple assignment and arithmetic }
+x := 10;
+y := 20;
+z := x + y;
+write z;

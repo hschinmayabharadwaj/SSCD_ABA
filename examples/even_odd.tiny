@@ -1,0 +1,7 @@
+{ Check if number is even or odd }
+read num;
+if num = num / 2 * 2 then
+    write 0;
+else
+    write 1;
+end;

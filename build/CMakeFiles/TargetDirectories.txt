@@ -1,0 +1,8 @@
+/Users/chinmayabharadwajhs/SSCD/tiny-codegen-cpp/build/CMakeFiles/tiny-compiler.dir
+/Users/chinmayabharadwajhs/SSCD/tiny-codegen-cpp/build/CMakeFiles/test.dir
+/Users/chinmayabharadwajhs/SSCD/tiny-codegen-cpp/build/CMakeFiles/edit_cache.dir
+/Users/chinmayabharadwajhs/SSCD/tiny-codegen-cpp/build/CMakeFiles/rebuild_cache.dir
+/Users/chinmayabharadwajhs/SSCD/tiny-codegen-cpp/build/tests/CMakeFiles/test-codegen.dir
+/Users/chinmayabharadwajhs/SSCD/tiny-codegen-cpp/build/tests/CMakeFiles/test.dir
+/Users/chinmayabharadwajhs/SSCD/tiny-codegen-cpp/build/tests/CMakeFiles/edit_cache.dir
+/Users/chinmayabharadwajhs/SSCD/tiny-codegen-cpp/build/tests/CMakeFiles/rebuild_cache.dir
