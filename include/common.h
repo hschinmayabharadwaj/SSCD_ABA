@@ -33,7 +33,35 @@ namespace tiny {
     using InstructionPtr = Unique<Instruction>;
     using InstructionVec = std::vector<InstructionPtr>;
 
-    // Token types enumeration
+    // Bison defines token names as macros (e.g. #define NUMBER 281), which clash
+    // with our enums when parser.cpp includes this header. Undef them temporarily.
+#ifdef YYBISON
+#pragma push_macro("MUL")
+#undef MUL
+#pragma push_macro("DIV")
+#undef DIV
+#pragma push_macro("MOD")
+#undef MOD
+#pragma push_macro("EQ")
+#undef EQ
+#pragma push_macro("LT")
+#undef LT
+#pragma push_macro("GT")
+#undef GT
+#pragma push_macro("LE")
+#undef LE
+#pragma push_macro("GE")
+#undef GE
+#pragma push_macro("NE")
+#undef NE
+#pragma push_macro("READ")
+#undef READ
+#pragma push_macro("WRITE")
+#undef WRITE
+#endif
+
+#ifndef YYBISON
+    // Token types (hand-written lexer only; Bison uses yytokentype instead)
     enum class TokenType {
         // Literals
         NUMBER, ID,
@@ -48,6 +76,7 @@ namespace tiny {
         // Special
         EOF_TOKEN, NEWLINE
     };
+#endif
 
     // Symbol types
     enum class SymbolType {
@@ -57,7 +86,7 @@ namespace tiny {
     // AST Node types
     enum class NodeType {
         PROGRAM, STATEMENT_LIST, ASSIGN_STMT, READ_STMT, WRITE_STMT,
-        IF_STMT, WHILE_STMT, BINARY_OP, UNARY_OP, NUMBER, IDENTIFIER, EXPRESSION
+        IF_STMT, WHILE_STMT, BINARY_OP, UNARY_OP, NUM_LITERAL, IDENTIFIER, EXPRESSION
     };
 
     // Instruction opcodes
@@ -100,4 +129,18 @@ namespace tiny {
         }
         return "UNKNOWN";
     }
+
+#ifdef YYBISON
+#pragma pop_macro("WRITE")
+#pragma pop_macro("READ")
+#pragma pop_macro("NE")
+#pragma pop_macro("GE")
+#pragma pop_macro("LE")
+#pragma pop_macro("GT")
+#pragma pop_macro("LT")
+#pragma pop_macro("EQ")
+#pragma pop_macro("MOD")
+#pragma pop_macro("DIV")
+#pragma pop_macro("MUL")
+#endif
 }

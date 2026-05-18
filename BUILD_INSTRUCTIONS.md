@@ -1,4 +1,8 @@
-# Build Instructions for TINY Compiler (C++)
+# Build Instructions for TINY Compiler (C++ with Lex/Yacc)
+
+## Overview
+
+This project uses **Lex** (Flex) and **Yacc** (Bison) for lexical and syntactic analysis. These are industry-standard compiler construction tools that generate the tokenizer and parser from declarative specifications.
 
 ## Platform-Specific Setup
 
@@ -11,6 +15,7 @@
 
 # Install required tools
 brew install cmake
+brew install flex bison
 brew install llvm  # Or use Apple Clang
 ```
 
@@ -19,9 +24,15 @@ brew install llvm  # Or use Apple Clang
 cd /Users/chinmayabharadwajhs/SSCD/tiny-codegen-cpp
 mkdir build
 cd build
-cmake ..
+cmake -DCMAKE_PREFIX_PATH=/usr/local/opt/flex:/usr/local/opt/bison ..
 make
 make test
+```
+
+#### Verify Installation
+```bash
+flex --version
+bison --version
 ```
 
 ### Linux (Ubuntu/Debian)
@@ -29,7 +40,7 @@ make test
 #### Prerequisites
 ```bash
 sudo apt-get update
-sudo apt-get install -y build-essential cmake git
+sudo apt-get install -y build-essential cmake git flex bison
 ```
 
 #### Build
@@ -40,13 +51,19 @@ cd build
 cmake ..
 make
 make test
+```
+
+#### Verify Installation
+```bash
+flex --version
+bison --version
 ```
 
 ### Linux (Fedora/RHEL)
 
 #### Prerequisites
 ```bash
-sudo dnf install gcc-c++ cmake make git
+sudo dnf install gcc-c++ cmake make git flex bison
 ```
 
 #### Build
@@ -59,35 +76,45 @@ make
 make test
 ```
 
-### Windows (MinGW)
+### Windows (MinGW with MSYS2)
 
 #### Prerequisites
-- Install CMake from https://cmake.org/download/
-- Install MinGW from http://www.mingw.org/
-- Add CMake and MinGW to PATH
+- Install MSYS2 from https://www.msys2.org/
+- Open MSYS2 terminal and run:
+```bash
+pacman -S mingw-w64-x86_64-gcc mingw-w64-x86_64-cmake flex bison
+```
 
 #### Build
 ```bash
-cd C:\SSCD\tiny-codegen-cpp
+cd /c/Users/YourUsername/SSCD/tiny-codegen-cpp
 mkdir build
 cd build
-cmake -G "MinGW Makefiles" ..
-mingw32-make
-mingw32-make test
+cmake -G "Unix Makefiles" ..
+make
+make test
 ```
 
-### Windows (Visual Studio)
+### Windows (Visual Studio with MSYS2)
 
 #### Prerequisites
 - Install Visual Studio 2019 or 2022 with C++ workload
-- Install CMake
+- Install CMake from https://cmake.org/download/
+- Install MSYS2 for Flex/Bison from https://www.msys2.org/
+- Run in MSYS2: `pacman -S flex bison`
 
 #### Build
 ```bash
-cd C:\SSCD\tiny-codegen-cpp
+# Use MSYS2 terminal, not cmd.exe
+cd /c/Users/YourUsername/SSCD/tiny-codegen-cpp
 mkdir build
 cd build
-cmake -G "Visual Studio 16 2019" ..  # Or "Visual Studio 17 2022"
+cmake -G "Unix Makefiles" ..
+make
+make test
+
+# Alternative: Use Visual Studio generator (requires pre-built Flex/Bison)
+cmake -G "Visual Studio 16 2019" ..
 cmake --build .
 cmake --build . --target RUN_TESTS
 ```
@@ -111,6 +138,46 @@ After building, verify the installation:
 ```
 
 ## Troubleshooting
+
+### Flex/Bison Not Found
+```bash
+# macOS
+brew install flex bison
+
+# Linux - Ubuntu/Debian
+sudo apt-get install flex bison
+
+# Linux - Fedora/RHEL
+sudo dnf install flex bison
+
+# Windows - MSYS2
+pacman -S flex bison
+```
+
+### CMake Error: "Could not find FLEX"
+```bash
+# macOS with homebrew
+cmake -DCMAKE_PREFIX_PATH=/usr/local/opt/flex:/usr/local/opt/bison ..
+
+# Or uninstall Flex/Bison and reinstall
+brew uninstall flex bison
+brew install flex bison
+brew link flex bison
+```
+
+### CMake Error: "Could not find BISON"
+Same as above - ensure Bison is installed and CMake can find it.
+
+### Lex/Yacc Parse Errors During Build
+```bash
+# Clean and rebuild
+rm -rf build
+mkdir build
+cd build
+cmake ..
+make clean
+make
+```
 
 ### CMake Not Found
 ```bash
