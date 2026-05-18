@@ -18,7 +18,6 @@ namespace tiny {
         std::map<String, size_t> labels;  // Map label names to instruction positions
 
         String generateLabel();
-        size_t emit(OpCode op, const String& arg = "");
         size_t emitLabel(const String& label);
         void patchJump(size_t jumpAddr, size_t targetAddr);
         void patchJumpToLabel(size_t jumpAddr, const String& label);
@@ -26,6 +25,7 @@ namespace tiny {
     public:
         CodeGenerator();
         
+        size_t emit(OpCode op, const String& arg = "");
         InstructionVec generate(ASTNode* node);
         InstructionVec& getCode() { return code; }
         SymbolTable& getSymbolTable() { return symbolTable; }

@@ -1,23 +1,42 @@
-# TINY Language Compiler (C++ Implementation)
+# TINY Language Code Generator (Lex/Yacc Implementation)
 
-A complete compiler implementation for the TINY language in modern C++17, featuring a full compilation pipeline from lexical analysis through code generation to virtual machine execution.
+A complete compiler implementation for the TINY language using industry-standard **Lex** and **Yacc** tools, featuring a full compilation pipeline from declarative lexical specifications through code generation to virtual machine execution.
 
 ## Overview
 
-This project implements Kenneth Louden's TINY language compiler in C++, providing:
+This project implements Kenneth Louden's TINY language compiler using C++17, providing:
 
-- **Lexical Analysis**: Tokenization with keyword recognition and comment handling
-- **Syntax Analysis**: Recursive descent parser for complete TINY grammar
+- **Lexical Analysis (Lex)**: Declarative token specifications with keyword recognition and comment handling
+- **Syntax Analysis (Yacc)**: Grammar-based parser with automatic AST construction
 - **Code Generation**: Stack machine instruction generation with control flow support
-- **Virtual Machine**: Execution engine for 21 instruction types
+- **Virtual Machine**: Execution engine for stack-based operations
 - **Symbol Table**: Implicit variable declaration tracking
+
+**For detailed information about Lex and Yacc, see [LEX_YACC_GUIDE.md](LEX_YACC_GUIDE.md).**
 
 ## Building
 
 ### Prerequisites
 - C++17 compatible compiler (GCC, Clang, or MSVC)
 - CMake 3.16 or higher
+- **Flex** (Lex implementation)
+- **Bison** (Yacc implementation)
 - macOS, Linux, or Windows
+
+**Quick Install:**
+```bash
+# macOS
+brew install flex bison
+
+# Linux (Ubuntu/Debian)
+sudo apt-get install flex bison
+
+# Linux (Fedora/RHEL)
+sudo dnf install flex bison
+
+# Windows (MSYS2)
+pacman -S flex bison
+```
 
 ### Build Instructions
 
@@ -30,13 +49,14 @@ make
 make test
 ```
 
+**See [BUILD_INSTRUCTIONS.md](BUILD_INSTRUCTIONS.md) for platform-specific details.**
+
 ### Running the Compiler
 
 ```bash
 ./tiny-compiler examples/factorial.tiny -i 5
 
 # Options:
-#   -t, --tokens     Display all tokens
 #   -c, --code       Display generated code
 #   -r, --report     Show full compilation report
 #   -i <inputs>      Provide comma-separated inputs

@@ -1,0 +1,66 @@
+Start testing: May 18 19:08 IST
+----------------------------------------------------------
+1/1 Testing: CodeGeneratorTests
+1/1 Test: CodeGeneratorTests
+Command: "/Users/chinmayabharadwajhs/SSCD/tiny-codegen-cpp/build/tests/test-codegen"
+Directory: /Users/chinmayabharadwajhs/SSCD/tiny-codegen-cpp/build/tests
+"CodeGeneratorTests" start time: May 18 19:08 IST
+Output:
+----------------------------------------------------------
+=== TINY COMPILER C++ TEST SUITE ===
+
+✓ Simple Assignment: Code compiled successfully
+✓ Simple Assignment: Code executed successfully
+✓ Simple Assignment: No output generated
+✓ Arithmetic Operations: Code compiled successfully
+✓ Arithmetic Operations: Code executed successfully
+✓ Arithmetic Operations: Output was generated
+✓ Arithmetic Operations: Arithmetic result correct (got 23)
+✓ Read and Write: Code compiled successfully
+✓ Read and Write: Code executed successfully
+✓ Read and Write: Output was generated
+✓ Read and Write: Read/write preserved value (got 42)
+✓ If Statement: Code compiled successfully
+✓ If Statement: Code executed successfully
+✓ If Statement: Output was generated
+✓ If Statement: If condition evaluated correctly (got 1)
+✓ While Loop: Code compiled successfully
+✓ While Loop: Code executed successfully
+✓ While Loop: Output was generated
+✓ While Loop: Sum calculation correct (1+2+3+4+5=15) (got 15)
+✓ Factorial Computation: Code compiled successfully
+✓ Factorial Computation: Code executed successfully
+✓ Factorial Computation: Output was generated
+✓ Factorial Computation: Factorial(5) = 120 (got 120)
+✓ Fibonacci Computation: Code compiled successfully
+✓ Fibonacci Computation: Code executed successfully
+✓ Fibonacci Computation: Output was generated
+✓ Fibonacci Computation: Fibonacci(7) = 13 (got 13)
+✓ Comparison Operators: Code compiled successfully
+✓ Comparison Operators: Code executed successfully
+✓ Comparison Operators: All comparisons generated output
+✓ Multiple Read/Write Operations: Code compiled successfully
+✓ Multiple Read/Write Operations: Code executed successfully
+✓ Multiple Read/Write Operations: Correct number of outputs
+✓ Multiple Read/Write Operations: First output (got 1)
+✓ Multiple Read/Write Operations: Second output (got 2)
+✓ Multiple Read/Write Operations: Third output (got 3)
+✓ Modulo and Division: Code compiled successfully
+✓ Modulo and Division: Code executed successfully
+✓ Modulo and Division: Both operations executed
+✓ Modulo and Division: Division: 17/5 = 3 (got 3)
+✓ Modulo and Division: Modulo: 17%5 = 2 (got 2)
+
+=== TEST SUMMARY ===
+Passed: 41
+Failed: 0
+Total:  41
+<end of output>
+Test time =   0.52 sec
+----------------------------------------------------------
+Test Passed.
+"CodeGeneratorTests" end time: May 18 19:08 IST
+"CodeGeneratorTests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: May 18 19:08 IST

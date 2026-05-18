@@ -150,7 +150,7 @@ namespace tiny {
         int value;
 
         Number(int value, int lineNo = 0)
-            : ASTNode(NodeType::NUMBER, lineNo), value(value) {}
+            : ASTNode(NodeType::NUM_LITERAL, lineNo), value(value) {}
 
         void accept(ASTVisitor* visitor) override;
         String toString() const override { return "Number(" + std::to_string(value) + ")"; }
